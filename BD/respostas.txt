@@ -1,0 +1,58 @@
+GO
+USE EX01_LBD
+
+-- 1
+SELECT a.ra, a.nome, d.nome
+FROM alunos a
+INNER JOIN alunoDisciplina AS ad ON a.ra = ad.raAluno
+INNER JOIN disciplinas AS d ON ad.codDisciplina = d.cod
+ORDER BY ad.codDisciplina
+
+-- 2
+SELECT d.nome AS nome_disciplina, p.nome AS professor_ministrando
+FROM professor AS p
+INNER JOIN professorDisciplina AS pd ON pd.regProfessor = p.registro
+INNER JOIN disciplinas AS d ON d.cod = pd.codDisciplina
+
+-- 3
+SELECT c.nome AS curso, d.nome AS disciplina
+FROM curso AS c
+JOIN disciplinaCurso dc ON c.cod = dc.codCurso
+JOIN disciplinas d ON d.cod = dc.codCurso
+
+-- 4
+SELECT d.nome AS nome_disciplina, c.area AS area_curso
+FROM disciplinas AS d 
+INNER JOIN disciplinaCurso AS dc ON d.cod = dc.codDisciplina
+INNER JOIN curso AS c ON c.cod = dc.codCurso
+
+--5
+SELECT d.nome AS nome_disciplina, t.titulo AS titulo_professor_ministrando
+FROM professor AS p
+INNER JOIN professorDisciplina AS pd ON pd.regProfessor = p.registro
+INNER JOIN disciplinas AS d ON d.cod = pd.codDisciplina
+INNER JOIN titulacao AS t ON t.cod = p.titulacao
+
+-- 6
+SELECT d.nome, COUNT(raAluno) as quant_alunos
+FROM disciplinas AS d
+LEFT JOIN alunoDisciplina AS ad ON d.cod = ad.codDisciplina
+GROUP BY ad.codDisciplina, d.nome
+
+--7 
+SELECT d.nome AS nome_disciplina, p.nome AS professor_ministrando
+FROM professor AS p
+INNER JOIN professorDisciplina AS pd ON pd.regProfessor = p.registro
+INNER JOIN disciplinas AS d ON d.cod = pd.codDisciplina
+INNER JOIN alunoDisciplina AS ad ON ad.codDisciplina = d.cod
+Group BY d.nome, p.nome
+HAVING COUNT(raAluno) >= 5
+ 
+ -- 8
+SELECT c.nome AS curso, COUNT(p.registro) AS quant
+FROM curso AS c
+INNER JOIN disciplinaCurso		AS dc	ON dc.codCurso = c.cod
+INNER JOIN disciplinas			AS d	ON d.cod = dc.codDisciplina
+INNER JOIN professorDisciplina	AS pd	ON pd.codDisciplina = d.cod
+INNER JOIN professor			AS p	ON p.registro = pd.regProfessor
+GROUP BY c.nome
